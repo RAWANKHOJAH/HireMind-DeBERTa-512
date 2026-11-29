@@ -11,6 +11,7 @@ DeBERTa-v3-small taken through the supervisor's plan steps for the HireMind CVâ€
 |---|---|
 | `DeBERTa_512_Independent_Research_Brief.pdf` | The report |
 | `deberta_512_all_runs.csv` | Every training (22): configuration, seed, best epoch, the five metrics, and the preset-rule check |
+| `test_s46/TEST_RESULT.md` | **Single test-set run of the approved model (seed 46)**: accuracy 48.21, macro-F1 45.11, Good Fit recall 36.90 on 1,759 test pairs; plan written before the run in `TEST_PLAN.md` |
 | `WEIGHTS.md` | **The weights of all 22 runs** (GitHub release, about 568 MB each), the selected seed, how to load them, and checksums |
 | `runs/` | Each run's config, epoch log, validation metrics and class probabilities, and training log |
 | `code/c_stage2_deberta_gpu.py` | The training script |
