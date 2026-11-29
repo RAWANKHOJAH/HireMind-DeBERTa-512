@@ -2,7 +2,7 @@
 
 The best-epoch weights of all 22 DeBERTa-v3-small runs at 512 tokens are attached to the GitHub release [deberta-512-weights-v1](https://github.com/RAWANKHOJAH/HireMind-DeBERTa-512/releases/tag/deberta-512-weights-v1) (each about 568 MB, too large for the repository itself).
 
-**Selected candidate: `M7_deberta_kev_D1_s44_best.pt`** (Knowledge + evidence on D1, seed 44). It is the seed closest to the 8-seed mean on accuracy and Good Fit recall, following the same rule used to freeze the BERT-Tiny baseline (the seed closest to the mean, not the best seed).
+**Selected candidate: `M7_deberta_kev_D1_s44_best.pt`** (Knowledge + evidence on D1, seed 44). It is the seed closest to the 8-seed mean on accuracy and Good Fit recall (distance with each metric divided by its standard deviation across the 8 seeds: 0.72, next closest seed 48 at 0.78), following the same rule used to freeze the BERT-Tiny baseline (the seed closest to the mean, not the best seed).
 
 **Format.** Each file is a PyTorch `state_dict` for `DebertaV2ForSequenceClassification` built from `microsoft/deberta-v3-small` with 3 labels (0 No Fit, 1 Potential Fit, 2 Good Fit), max length 512. Load with:
 
