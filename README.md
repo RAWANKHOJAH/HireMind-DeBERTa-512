@@ -5,14 +5,17 @@ DeBERTa-v3-small taken through the supervisor's plan steps for the HireMind CVâ€
 **Start with `DeBERTa_512_Independent_Research_Brief.pdf`** (2 pages: the main result, the five-metric check, the study design, all configuration results, what improved and what remains uncertain, and the recommendation).
 
 ## Result in one paragraph
-**DeBERTa-v3-small + Knowledge v1 + B4 evidence, trained on D1 at 512 tokens, is the first configuration that meets the preset selection rule on the mean over 8 seeds:** accuracy 57.23 vs 56.79 for the BERT-Tiny + Knowledge baseline, Good Fit recall 39.45 vs 36.72, and higher Good Fit precision (48.55 vs 43.68), macro-F1 (49.73 vs 48.61) and Potential recall (32.61 vs 29.68). The margin is small and within the seed-to-seed spread, so it is a candidate to confirm on data not used for any choice. If adopted, seed 44 (closest to the mean) is the one to freeze.
+**DeBERTa-v3-small + Knowledge v1 + B4 evidence, trained on D1 at 512 tokens, is the first configuration that meets the preset selection rule on the mean over 8 seeds:** accuracy 57.23 vs 56.79 for the BERT-Tiny + Knowledge baseline, Good Fit recall 39.45 vs 36.72, and higher Good Fit precision (48.55 vs 43.68), macro-F1 (49.73 vs 48.61) and Potential recall (32.61 vs 29.68). The margin is small and within the seed-to-seed spread, so it is a candidate to confirm on data not used for any choice. If adopted, seed 44 (closest to the mean) is the one to freeze; its weights are [`M7_deberta_kev_D1_s44_best.pt`](https://github.com/RAWANKHOJAH/HireMind-DeBERTa-512/releases/download/deberta-512-weights-v1/M7_deberta_kev_D1_s44_best.pt).
 
 | File | Content |
 |---|---|
 | `DeBERTa_512_Independent_Research_Brief.pdf` | The report |
 | `deberta_512_all_runs.csv` | Every training (22): configuration, seed, best epoch, the five metrics, and the preset-rule check |
+| `WEIGHTS.md` | **The weights of all 22 runs** (GitHub release, about 568 MB each), the selected seed, how to load them, and checksums |
+| `runs/` | Each run's config, epoch log, validation metrics and class probabilities, and training log |
 | `code/c_stage2_deberta_gpu.py` | The training script |
 | `code/run_queue.py` | Runs all 22 trainings on the GPUs of one machine |
+| `tools/kaggle_upload_weights.py` | The script that moved the weights from Kaggle to the release |
 
 **Rules followed.** Validation split only (1,162 pairs); the test set was never used. The selection rule (beat the baseline on accuracy and Good Fit recall, no drop of more than 2 points in Good Fit precision, macro-F1 or Potential recall) was fixed before the experiments. No CV or job text is stored here.
 
