@@ -2,7 +2,7 @@
 
 The best-epoch weights of all 22 DeBERTa-v3-small runs at 512 tokens are attached to the GitHub release [deberta-512-weights-v1](https://github.com/RAWANKHOJAH/HireMind-DeBERTa-512/releases/tag/deberta-512-weights-v1) (each about 568 MB, too large for the repository itself).
 
-**Selected candidate: `M7_deberta_kev_D1_s44_best.pt`** (Knowledge + evidence on D1, seed 44). It is the seed closest to the 8-seed mean on accuracy and Good Fit recall (distance with each metric divided by its standard deviation across the 8 seeds: 0.72, next closest seed 48 at 0.78), following the same rule used to freeze the BERT-Tiny baseline (the seed closest to the mean, not the best seed).
+**Approved model: `M7_deberta_kev_D1_s46_best.pt`** (Knowledge + evidence on D1, seed 46): accuracy 59.12, Good Fit recall 59.52 (the highest of all 22 runs), Good Fit precision 48.31, macro-F1 53.23, Potential recall 27.89; it passes the selection rule on its own. As a single seed chosen on validation, its scores are above the configuration's 8-seed mean (accuracy 57.23, Good Fit recall 39.45), which remains the expected level of the configuration. Seed 44 is the seed closest to that mean (distance with each metric divided by its standard deviation across the 8 seeds: 0.72, next closest seed 48 at 0.78).
 
 **Format.** Each file is a PyTorch `state_dict` for `DebertaV2ForSequenceClassification` built from `microsoft/deberta-v3-small` with 3 labels (0 No Fit, 1 Potential Fit, 2 Good Fit), max length 512. Load with:
 
@@ -11,7 +11,7 @@ import torch
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 tok = AutoTokenizer.from_pretrained("microsoft/deberta-v3-small")
 model = AutoModelForSequenceClassification.from_pretrained("microsoft/deberta-v3-small", num_labels=3)
-model.load_state_dict(torch.load("M7_deberta_kev_D1_s44_best.pt", map_location="cpu"))
+model.load_state_dict(torch.load("M7_deberta_kev_D1_s46_best.pt", map_location="cpu"))
 model.eval()
 ```
 
@@ -25,9 +25,9 @@ The input must be built as in training: the Knowledge v1 line and, for E2, B4 ev
 |---|---|---|---|---|---|---|
 | Knowledge + evidence (E2), D1 | 42 | 55.08 | 29.07 | 5 | [M7_deberta_kev_D1_s42_best.pt](https://github.com/RAWANKHOJAH/HireMind-DeBERTa-512/releases/download/deberta-512-weights-v1/M7_deberta_kev_D1_s42_best.pt) | `ad6b63b0bcf2571a…` |
 | Knowledge + evidence (E2), D1 | 43 | 59.55 | 39.45 | 5 | [M7_deberta_kev_D1_s43_best.pt](https://github.com/RAWANKHOJAH/HireMind-DeBERTa-512/releases/download/deberta-512-weights-v1/M7_deberta_kev_D1_s43_best.pt) | `26926999090ded02…` |
-| Knowledge + evidence (E2), D1 | 44 **(selected)** | 57.66 | 49.48 | 5 | [M7_deberta_kev_D1_s44_best.pt](https://github.com/RAWANKHOJAH/HireMind-DeBERTa-512/releases/download/deberta-512-weights-v1/M7_deberta_kev_D1_s44_best.pt) | `2a45a75271466eac…` |
+| Knowledge + evidence (E2), D1 | 44 (closest to mean) | 57.66 | 49.48 | 5 | [M7_deberta_kev_D1_s44_best.pt](https://github.com/RAWANKHOJAH/HireMind-DeBERTa-512/releases/download/deberta-512-weights-v1/M7_deberta_kev_D1_s44_best.pt) | `2a45a75271466eac…` |
 | Knowledge + evidence (E2), D1 | 45 | 56.28 | 21.45 | 5 | [M7_deberta_kev_D1_s45_best.pt](https://github.com/RAWANKHOJAH/HireMind-DeBERTa-512/releases/download/deberta-512-weights-v1/M7_deberta_kev_D1_s45_best.pt) | `a6f82051e215f729…` |
-| Knowledge + evidence (E2), D1 | 46 | 59.12 | 59.52 | 3 | [M7_deberta_kev_D1_s46_best.pt](https://github.com/RAWANKHOJAH/HireMind-DeBERTa-512/releases/download/deberta-512-weights-v1/M7_deberta_kev_D1_s46_best.pt) | `4a3bdaf3696209d8…` |
+| Knowledge + evidence (E2), D1 | 46 **(approved)** | 59.12 | 59.52 | 3 | [M7_deberta_kev_D1_s46_best.pt](https://github.com/RAWANKHOJAH/HireMind-DeBERTa-512/releases/download/deberta-512-weights-v1/M7_deberta_kev_D1_s46_best.pt) | `4a3bdaf3696209d8…` |
 | Knowledge + evidence (E2), D1 | 47 | 59.72 | 56.75 | 5 | [M7_deberta_kev_D1_s47_best.pt](https://github.com/RAWANKHOJAH/HireMind-DeBERTa-512/releases/download/deberta-512-weights-v1/M7_deberta_kev_D1_s47_best.pt) | `18e4918f40adb4f5…` |
 | Knowledge + evidence (E2), D1 | 48 | 55.68 | 36.68 | 5 | [M7_deberta_kev_D1_s48_best.pt](https://github.com/RAWANKHOJAH/HireMind-DeBERTa-512/releases/download/deberta-512-weights-v1/M7_deberta_kev_D1_s48_best.pt) | `f23dc7ae16f2af81…` |
 | Knowledge + evidence (E2), D1 | 49 | 54.73 | 23.18 | 3 | [M7_deberta_kev_D1_s49_best.pt](https://github.com/RAWANKHOJAH/HireMind-DeBERTa-512/releases/download/deberta-512-weights-v1/M7_deberta_kev_D1_s49_best.pt) | `9f9633fcc46fe21e…` |
